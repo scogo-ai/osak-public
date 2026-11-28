@@ -1,5 +1,5 @@
 <div align="center">
-![Animation GIF](./animation.gif)
+![Animation GIF](animation.gif)
 
 <pre>
 ╔═╗╔═╗╔═╗╦╔═   Open Security Advisory Kosh
