@@ -1,8 +1,8 @@
+# OSAK : Open Security Advisory Kosh
 <div align="center">
 <pre>
-Open Security Advisory Kosh
-Is this advisory relevant to <i>my</i> devices?
-A free, hosted MCP server and API.
+Free hosted MCP server and REST API that tell you which infrastructure component is vulnerable and have security advisories published that affect your devices. OSAK provides you verdict, exploit status (CISA KEV), fixed version and a vendor source for every fact. 
+No install, no inventory stored.
 </pre>
   
 ![Animation GIF](animation.gif)
