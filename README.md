@@ -13,7 +13,6 @@ Tell it your vendor, OS and version. Get back which advisories apply, whether th
 [![False not_affected](https://img.shields.io/badge/false%20not__affected-0-2c6a3b)](docs/QA.md)
 
 [**Get a free key**](https://osak.lab.scogo.ai/#get-key) · [Quickstart](https://osak.lab.scogo.ai/quickstart) · [Swagger](https://osak.lab.scogo.ai/docs) · [Website](https://osak.lab.scogo.ai)
-</div>
 
 ---
 
