@@ -1,10 +1,11 @@
-![Animation GIF](animation.gif)
 <div align="center">
 <pre>
-╔═╗╔═╗╔═╗╦╔═   Open Security Advisory Kosh
-║ ║╚═╗╠═╣╠╩╗   Is this advisory relevant to <i>my</i> devices?
-╚═╝╚═╝╩ ╩╩ ╩   A free, hosted MCP server and API.
+Open Security Advisory Kosh
+Is this advisory relevant to <i>my</i> devices?
+A free, hosted MCP server and API.
 </pre>
+  
+![Animation GIF](animation.gif)
 
 **Give your AI agent a security advisory desk it can query.**<br>
 Tell it your vendor, OS and version. Get back which advisories apply, whether they are being exploited, and the release to upgrade to, with the vendor's source on every fact.
