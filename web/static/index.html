@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="OSAK — Open Security Advisory Kosh. A free, open store of OEM security advisories. Send a vendor, OS and version and get affected, not_affected or unknown, with the vendor's own source attached. REST API and MCP server for AI agents.">
+    <meta name="theme-color" content="#f7f1e3">
+    <meta name="turnstile-site-key" content="">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <title>OSAK — Open Security Advisory Kosh</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="/" aria-label="OSAK home"><span class="wordmark-mark" aria-hidden="true">O</span><span>OSAK</span><span class="wordmark-deva" lang="hi" aria-hidden="true">कोष</span></a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#why">Why it exists</a>
+          <a href="#ledger">API</a>
+          <a href="#mcp">MCP</a>
+          <a href="#quickstart">Try it</a>
+          <a href="#shelves">Sources</a>
+          <a href="/docs">API docs</a>
+          <a class="nav-repo" data-repository-link href="#" hidden aria-hidden="true">GitHub</a>
+          <a class="button button-primary button-small" href="#get-key">Get a key</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 1. Hero: the question, and what the name means -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">OSAK <span aria-hidden="true">—</span> Open Security Advisory Kosh</p>
+            <h1 id="hero-title">Is this advisory relevant to <em>my</em> devices?</h1>
+            <p class="hero-lede">Vendors publish what is affected. OSAK tells you whether <strong>your</strong> vendor, OS and version is on that list, which release to move to, and where the vendor said so. Use the free API, or connect the hosted MCP server and let your AI agent ask for you.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#get-key">Get a free API key</a>
+              <a class="button button-secondary" href="#quickstart">Try it in three steps</a>
+            </div>
+            <ul class="hero-proof" aria-label="Key facts">
+              <li><strong>94 / 94</strong> benchmark cases agree</li>
+              <li><strong>0</strong> false <code>not_affected</code></li>
+              <li><strong>Hosted MCP</strong> server, 8 tools</li>
+              <li><strong>Cisco · Fortinet · Arista</strong> today, more OEMs next</li>
+            </ul>
+          </div>
+
+          <aside class="entry" aria-labelledby="entry-title">
+            <p class="entry-kicker">What the name means</p>
+            <dl class="acronym">
+              <div><dt>O<span>pen</span></dt><dd>Apache-2.0 source. Read the matcher, run it yourself, add a vendor.</dd></div>
+              <div><dt>S<span>ecurity</span></dt><dd>Vendor PSIRT advisories and the CVE records behind them.</dd></div>
+              <div><dt>A<span>dvisory</span></dt><dd>What the OEM published: affected ranges, fixes, workarounds.</dd></div>
+              <div><dt>K<span>osh</span></dt><dd>The store they all go into. See below.</dd></div>
+            </dl>
+            <div class="entry-word">
+              <h2 id="entry-title" class="entry-head"><span class="entry-term">kosh</span> <span class="entry-deva" lang="hi">कोष</span> <span class="entry-pron">/koːʂ/ · noun</span></h2>
+              <ol class="senses">
+                <li>A treasury; the place where valuables are kept.</li>
+                <li>A repository or store of knowledge, as in <span lang="hi">शब्दकोश</span>, a dictionary.</li>
+                <li>That which encloses; a sheath.</li>
+              </ol>
+              <p class="entry-note"><strong>Here:</strong> one store for what every vendor has said about its own products, kept in their words with the source still attached, ready to look up for the version you run.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 2. Why it exists -->
+      <section class="section" id="why" aria-labelledby="why-title">
+        <div class="container essay">
+          <div class="essay-lead">
+            <p class="folio"><span class="folio-no">01</span> Why this exists</p>
+            <h2 id="why-title">A CVE number is not an answer.</h2>
+          </div>
+          <div class="essay-body">
+            <p>Cisco writes its advisories one way, Fortinet another, Arista a third. Affected versions are buried in release trains, “and later” clauses and a note about which feature has to be switched on. A CVE feed can tell you a flaw exists. It doesn’t tell you whether the FortiOS <code>7.2.4</code> firewall you run, with its REST API enabled, is on the list, or which release to move it to.</p>
+            <p>So the work gets done by hand. Someone opens three portals, reads three formats, and compares version strings by eye, for every device, every time a bulletin lands. It’s slow, and the mistakes it produces are quiet ones.</p>
+            <p class="essay-pull">OSAK is that lookup, done once, in the open, with the receipts attached.</p>
+            <p>It keeps each vendor’s own statements in one store and compares them, deterministically, with the vendor, OS and version you send. When the evidence isn’t there it answers <code>unknown</code>. A confident “not affected” that turns out wrong is the expensive mistake, so OSAK would rather tell you it can’t say.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. The API: request and response -->
+      <section class="section section-ledger" id="ledger" aria-labelledby="ledger-title">
+        <div class="container">
+          <p class="folio"><span class="folio-no">02</span> The API</p>
+          <h2 id="ledger-title">Send a device. Get a verdict.</h2>
+          <p class="section-sub">One <code>POST</code> with the vendor, OS and version you run. Each matching advisory comes back with a verdict, what an attacker could do, whether it is being exploited, the version to upgrade to and the source it came from.</p>
+
+          <div class="spread">
+            <div class="panel">
+              <div class="panel-bar"><span class="panel-title">Request</span><span class="panel-tag">POST /api/v1/match</span></div>
+              <pre><code><span class="c-dim">{</span>
+  <span class="c-key">"assets"</span>: [{
+    <span class="c-key">"asset_ref"</span>: <span class="c-str">"lab-fortigate"</span>,
+    <span class="c-key">"vendor"</span>: <span class="c-str">"fortinet"</span>,
+    <span class="c-key">"os"</span>: <span class="c-str">"FortiOS"</span>,
+    <span class="c-key">"version"</span>: <span class="c-str">"7.2.4"</span>,
+    <span class="c-key">"features"</span>: [<span class="c-str">"rest_api"</span>]
+  }],
+  <span class="c-key">"filters"</span>: { <span class="c-key">"min_severity"</span>: <span class="c-str">"high"</span> }
+<span class="c-dim">}</span></code></pre>
+            </div>
+            <div class="panel">
+              <div class="panel-bar"><span class="panel-title">Response</span><span class="panel-tag">200 OK · trimmed</span></div>
+              <pre><code><span class="c-dim">{</span>
+  <span class="c-key">"results"</span>: [{
+    <span class="c-key">"asset_ref"</span>: <span class="c-str">"lab-fortigate"</span>,
+    <span class="c-key">"upgrade_target"</span>: <span class="c-str">"7.2.14"</span>,
+    <span class="c-key">"summary"</span>: { <span class="c-key">"affected"</span>: 127, <span class="c-key">"kev_affected"</span>: 6 },
+    <span class="c-key">"findings"</span>: [{
+      <span class="c-key">"advisory_id"</span>: <span class="c-str">"CVE-2024-21762"</span>,
+      <span class="c-key">"url"</span>: <span class="c-str">"https://fortiguard.com/psirt/FG-IR-24-015"</span>,
+      <span class="c-key">"verdict"</span>: <span class="c-str">"affected"</span>,
+      <span class="c-key">"recommended_target"</span>: <span class="c-str">"7.2.7"</span>,
+      <span class="c-key">"priority"</span>: { <span class="c-key">"severity"</span>: <span class="c-str">"critical"</span>, <span class="c-key">"cvss"</span>: 9.6, <span class="c-key">"kev"</span>: true },
+      <span class="c-key">"threat"</span>: {
+        <span class="c-key">"attack_outcome"</span>: <span class="c-str">"Allows attacker to execute unauthorized code or commands via specifically crafted requests"</span>,
+        <span class="c-key">"attack_vector"</span>: <span class="c-str">"network"</span>,
+        <span class="c-key">"privileges_required"</span>: <span class="c-str">"none"</span>,
+        <span class="c-key">"user_interaction"</span>: <span class="c-str">"none"</span>,
+        <span class="c-key">"cwes"</span>: [<span class="c-str">"CWE-787"</span>],
+        <span class="c-key">"exploited_in_wild"</span>: true,
+        <span class="c-key">"ransomware"</span>: true,
+        <span class="c-key">"kev_due_date"</span>: <span class="c-str">"2024-02-16"</span>
+      },
+      <span class="c-key">"provenance"</span>: [{ <span class="c-key">"source"</span>: <span class="c-str">"cvelistv5"</span> }, { <span class="c-key">"source"</span>: <span class="c-str">"cisa_kev"</span> }]
+    }]
+  }]
+<span class="c-dim">}</span></code></pre>
+            </div>
+          </div>
+
+          <h3 class="facts-title">What each finding tells you</h3>
+          <p class="section-sub">Every field below comes from a vendor advisory, the CVE record or CISA’s exploited-vulnerabilities list, and carries its source. OSAK holds no exploit code and no links to exploits.</p>
+          <dl class="verdicts facts" aria-label="Fields on each finding">
+            <div><dt><code class="v v-affected">attack_outcome</code></dt><dd>What a successful attack lets the attacker do, quoted from the CVE or CISA description.</dd></div>
+            <div><dt><code class="v v-unknown">attack_vector</code></dt><dd>How it is reached: network, adjacent, local or physical, and whether it needs a login or a user click.</dd></div>
+            <div><dt><code class="v v-unknown">confidentiality</code></dt><dd>How badly data, system integrity and availability are hit, each high, low or none, with the CWE weakness type.</dd></div>
+            <div><dt><code class="v v-affected">exploited_in_wild</code></dt><dd>True when CISA KEV or the vendor says so, with ransomware use, the KEV due date and its required action.</dd></div>
+            <div><dt><code class="v v-clear">recommended_target</code></dt><dd>The lowest fixed version on your release train. <code>upgrade_target</code> is the single upgrade that covers every advisory that has a fix.</dd></div>
+            <div><dt><code class="v v-unknown">provenance</code></dt><dd>The source of each fact, so you can check it before you act.</dd></div>
+          </dl>
+
+          <h3 class="facts-title">Three possible verdicts</h3>
+          <dl class="verdicts" aria-label="The three possible verdicts">
+            <div><dt><code class="v v-affected">affected</code></dt><dd>The version is inside a range the vendor listed, and any required feature is present.</dd></div>
+            <div><dt><code class="v v-clear">not_affected</code></dt><dd>The vendor’s ranges positively exclude it, for example 7.2.5 after the fix.</dd></div>
+            <div><dt><code class="v v-unknown">unknown</code></dt><dd>Not enough evidence either way. Returned with the reason, never guessed.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- 4. Remote MCP -->
+      <section class="section" id="mcp" aria-labelledby="mcp-title">
+        <div class="container">
+          <p class="folio"><span class="folio-no">03</span> Remote MCP server</p>
+          <h2 id="mcp-title">Your AI agent can look this up itself.</h2>
+          <p class="section-sub">OSAK runs a hosted MCP server. There is nothing to install or run: add one URL and your key to Claude Code, Codex or any MCP client, and the agent can check devices, read advisories and find fixes on its own, with the vendor sources attached.</p>
+
+          <div class="quick-grid mcp-grid">
+            <ol class="quick-steps">
+              <li>
+                <h3><span class="step-num" aria-hidden="true">1</span>Add the server</h3>
+                <p>One command, or one block of JSON. The URL is <code>https://osak.lab.scogo.ai/mcp</code> and the key is the same one you use for the REST API.</p>
+              </li>
+              <li>
+                <h3><span class="step-num" aria-hidden="true">2</span>Ask in plain English</h3>
+                <p>Describe the device as you would to a colleague. The agent picks the right tool, calls OSAK, and cites the vendor’s page.</p>
+              </li>
+            </ol>
+
+            <div class="tabs" data-tabs>
+              <div class="tab-list" role="tablist" aria-label="MCP clients">
+                <button class="tab" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="true" type="button">Claude Code</button>
+                <button class="tab" role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="false" tabindex="-1" type="button">Codex</button>
+                <button class="tab" role="tab" id="tab-json" aria-controls="panel-json" aria-selected="false" tabindex="-1" type="button">Other clients</button>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-claude" aria-labelledby="tab-claude">
+                <div class="code-head"><span>Shell</span><button class="copy-button" type="button" data-copy-target="code-claude">Copy</button></div>
+                <pre id="code-claude"><code>claude mcp add --transport http osak https://osak.lab.scogo.ai/mcp \
+  --header "Authorization: Bearer $OSAK_API_KEY"</code></pre>
+                <p class="tab-note">Run <code>/mcp</code> inside Claude Code to confirm <code>osak</code> is connected.</p>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-codex" aria-labelledby="tab-codex" hidden>
+                <div class="code-head"><span>Shell</span><button class="copy-button" type="button" data-copy-target="code-codex">Copy</button></div>
+                <pre id="code-codex"><code>codex mcp add osak --url https://osak.lab.scogo.ai/mcp \
+  --bearer-token-env-var OSAK_API_KEY</code></pre>
+                <p class="tab-note">Export <code>OSAK_API_KEY</code> first, restart Codex, then type <code>/mcp</code> to confirm. Desktop app steps are in the <a href="/quickstart">quickstart</a>.</p>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-json" aria-labelledby="tab-json" hidden>
+                <div class="code-head"><span>Any client that reads .mcp.json</span><button class="copy-button" type="button" data-copy-target="code-json">Copy</button></div>
+                <pre id="code-json"><code>{
+  "mcpServers": {
+    "osak": {
+      "type": "http",
+      "url": "https://osak.lab.scogo.ai/mcp",
+      "headers": { "Authorization": "Bearer ${OSAK_API_KEY}" }
+    }
+  }
+}</code></pre>
+                <p class="tab-note">This form reads the key from your environment, so it is never written into the file.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat" role="group" aria-label="Example conversation">
+            <div class="chat-row"><span class="chat-who">You</span><p>Our FortiGate runs FortiOS 7.2.4 with the REST API on. What should I patch first, and why?</p></div>
+            <div class="chat-row chat-agent"><span class="chat-who">Agent</span>
+              <div>
+                <p class="chat-tool"><code>osak · check_assets</code></p>
+                <p>Upgrade to <strong>7.2.14</strong>. Start with two advisories that are exploited in the wild and used by ransomware campaigns. Both can be reached over the network with no login and no user interaction:</p>
+                <p><strong>CVE-2024-21762</strong> (FG-IR-24-015) lets an attacker execute unauthorized code or commands with specially crafted requests. CISA’s deadline was 2024-02-16. Fixed in 7.2.7.</p>
+                <p><strong>CVE-2023-27997</strong> (FG-IR-23-097) may allow a remote attacker to execute arbitrary code or commands. Fixed in 7.2.5.</p>
+                <p>Sources: fortiguard.com/psirt and CISA KEV.</p>
+              </div>
+            </div>
+            <p class="chat-caption">Example conversation, abridged. The figures come from the live dataset.</p>
+          </div>
+
+          <ul class="tool-list" aria-label="The eight MCP tools">
+            <li><code>check_assets</code><span>a verdict, the threat and the fix for each device</span></li>
+            <li><code>get_advisory</code><span>one advisory, with its sources</span></li>
+            <li><code>get_fix_options</code><span>fixed versions and workarounds</span></li>
+            <li><code>explain_verdict</code><span>why a verdict came out that way</span></li>
+            <li><code>resolve_inventory</code><span>raw device strings to products</span></li>
+            <li><code>get_eol</code><span>end-of-life status</span></li>
+            <li><code>list_new_advisories</code><span>what was published recently</span></li>
+            <li><code>list_supported_products</code><span>which vendors and operating systems are covered</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. Try it -->
+      <section class="section" id="quickstart" aria-labelledby="quick-title">
+        <div class="container">
+          <p class="folio"><span class="folio-no">04</span> Try it</p>
+          <h2 id="quick-title">One key, one device, about five minutes.</h2>
+          <div class="quick-grid">
+            <ol class="quick-steps">
+              <li>
+                <h3><span class="step-num" aria-hidden="true">1</span>Get a key</h3>
+                <p>Submit the <a href="#get-key">form below</a>. One email arrives with a working key. No card, no verification link.</p>
+              </li>
+              <li>
+                <h3><span class="step-num" aria-hidden="true">2</span>Check it works</h3>
+                <p>Open <a href="/docs">Swagger</a>, choose <strong>Authorize</strong>, paste the key, run <code>GET /api/v1/me</code>. Expect <code>200</code>.</p>
+              </li>
+              <li>
+                <h3><span class="step-num" aria-hidden="true">3</span>Ask about a device</h3>
+                <p>Run <code>POST /api/v1/match</code> from curl or code, or let your agent do it through <a href="#mcp">MCP</a>. Compare FortiOS <code>7.2.4</code> with <code>7.2.5</code> and watch the verdict change.</p>
+              </li>
+            </ol>
+
+            <div class="tabs" data-tabs>
+              <div class="tab-list" role="tablist" aria-label="Ways to call OSAK">
+                <button class="tab" role="tab" id="tab-curl" aria-controls="panel-curl" aria-selected="true" type="button">curl</button>
+                <button class="tab" role="tab" id="tab-python" aria-controls="panel-python" aria-selected="false" tabindex="-1" type="button">Python</button>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-curl" aria-labelledby="tab-curl">
+                <div class="code-head"><span>Shell</span><button class="copy-button" type="button" data-copy-target="code-curl">Copy</button></div>
+                <pre id="code-curl"><code>export OSAK_API_KEY=osak_live_...
+
+curl -X POST https://osak.lab.scogo.ai/api/v1/match \
+  -H "Authorization: Bearer $OSAK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"assets":[{"asset_ref":"lab-fortigate","vendor":"fortinet","os":"FortiOS","version":"7.2.4","features":["rest_api"]}]}'</code></pre>
+              </div>
+
+              <div class="tab-panel" role="tabpanel" id="panel-python" aria-labelledby="tab-python" hidden>
+                <div class="code-head"><span>Python 3, requests</span><button class="copy-button" type="button" data-copy-target="code-python">Copy</button></div>
+                <pre id="code-python"><code>import os, requests
+
+r = requests.post(
+    "https://osak.lab.scogo.ai/api/v1/match",
+    headers={"Authorization": f"Bearer {os.environ['OSAK_API_KEY']}"},
+    json={"assets": [{
+        "asset_ref": "lab-fortigate",
+        "vendor": "fortinet",
+        "os": "FortiOS",
+        "version": "7.2.4",
+        "features": ["rest_api"],
+    }]},
+    timeout=30,
+)
+r.raise_for_status()
+print(r.json())</code></pre>
+              </div>
+
+            </div>
+          </div>
+          <p class="quick-links"><a href="/quickstart">Full quickstart</a><a href="/docs">Swagger UI</a><a href="/openapi.json">OpenAPI schema</a><a href="/mcp">MCP endpoint</a></p>
+        </div>
+      </section>
+
+      <!-- 5. Sources -->
+      <section class="section section-ledger" id="shelves" aria-labelledby="coverage-title">
+        <div class="container">
+          <div class="coverage-head">
+            <div>
+              <p class="folio"><span class="folio-no">05</span> Sources</p>
+              <h2 id="coverage-title">Three vendors on the shelf. More on the way.</h2>
+            </div>
+            <div class="coverage-status" id="coverage-status" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><span id="coverage-status-label">Checking live status…</span></div>
+          </div>
+          <p class="section-sub">Cisco, Fortinet and Arista are supported today, with CVE, CISA KEV, EPSS and end-of-life data alongside. More OEMs will follow as their sources are cleared and their connectors are written, and the connector model is open to contributors. This table is live: a feed that is still waiting on a vendor’s redistribution terms shows as pending.</p>
+          <div class="table-wrap">
+            <table class="source-table">
+              <caption class="visually-hidden">OSAK advisory and enrichment sources</caption>
+              <thead><tr><th scope="col">Source</th><th scope="col">Role</th><th scope="col">Last successful sync</th><th scope="col">Status</th></tr></thead>
+              <tbody id="source-list">
+                <tr><td data-label="Source">Cisco PSIRT</td><td data-label="Role">OEM advisory</td><td data-label="Last successful sync">—</td><td data-label="Status"><span class="table-status table-status-pending">Checking…</span></td></tr>
+                <tr><td data-label="Source">Fortinet PSIRT</td><td data-label="Role">OEM advisory</td><td data-label="Last successful sync">—</td><td data-label="Status"><span class="table-status table-status-pending">Checking…</span></td></tr>
+                <tr><td data-label="Source">Arista CSAF</td><td data-label="Role">OEM advisory</td><td data-label="Last successful sync">—</td><td data-label="Status"><span class="table-status table-status-pending">Checking…</span></td></tr>
+                <tr><td data-label="Source">CVE List V5 · CISA KEV · FIRST EPSS</td><td data-label="Role">Backbone signals</td><td data-label="Last successful sync">—</td><td data-label="Status"><span class="table-status table-status-pending">Checking…</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">Read live from <a href="/api/v1/sources"><code>/api/v1/sources</code></a>. Some direct vendor feeds are added only after redistribution is cleared.</p>
+        </div>
+      </section>
+
+      <!-- 6. Trust -->
+      <section class="section" id="trust" aria-labelledby="trust-title">
+        <div class="container">
+          <p class="folio"><span class="folio-no">06</span> Trust</p>
+          <h2 id="trust-title">Built to be checked, not believed.</h2>
+          <div class="trust-grid">
+            <article class="card card-stat">
+              <p class="stat">94 / 94</p>
+              <h3>Benchmark cases agree</h3>
+              <p>Cisco 32/32, FortiOS 29/29, Arista EOS 33/33 against reference answers, with zero false <code>not_affected</code> verdicts. The benchmark set is private.</p>
+            </article>
+            <article class="card">
+              <h3>Every fact keeps its source</h3>
+              <p>Ranges, fixes and workarounds carry the feed and URL they came from, so a reviewer can open the vendor’s page and check.</p>
+            </article>
+            <article class="card">
+              <h3><code>unknown</code> is allowed</h3>
+              <p>No evidence, no verdict. The gap is shown, with the reason, instead of being filled with a guess.</p>
+            </article>
+            <article class="card">
+              <h3>Your inventory isn’t kept</h3>
+              <p>Assets are evaluated in the request and never stored. Request metadata is kept 90 days for quotas and abuse prevention. Account details are kept for the life of the account.</p>
+            </article>
+            <article class="card">
+              <h3>Open, Apache-2.0</h3>
+              <p>Read the matcher, run it locally, or add a vendor. The public repository has passing CI.</p>
+              <a class="text-link" data-repository-link href="#" hidden aria-hidden="true">View the source on GitHub</a>
+              <span class="small" id="repository-pending">The public repository link appears here once configured.</span>
+            </article>
+            <article class="card card-quiet">
+              <h3>Made for people and agents</h3>
+              <p>Network and security engineers get an answer to act on. Automation gets small, explicit endpoints with an OpenAPI schema. AI agents get eight MCP tools and cited facts instead of recall.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Get a key: the red cover -->
+      <section class="section section-cover" id="get-key" aria-labelledby="key-title">
+        <div class="container cta-grid">
+          <div class="cta-copy">
+            <p class="folio folio-light"><span class="folio-no">07</span> Get started</p>
+            <h2 id="key-title">Get a key. It’s one email.</h2>
+          </div>
+          <form class="signup-form" id="signup-form" novalidate>
+            <div class="field-row">
+              <label for="full-name">Full name <span aria-hidden="true">*</span></label>
+              <input id="full-name" name="name" type="text" autocomplete="name" required maxlength="256">
+            </div>
+            <div class="field-row">
+              <label for="organization">Organization <span aria-hidden="true">*</span></label>
+              <input id="organization" name="organization" type="text" autocomplete="organization" required maxlength="256">
+            </div>
+            <div class="field-row">
+              <label for="email">Work email <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="320">
+            </div>
+            <div class="turnstile-slot" id="turnstile-widget" data-sitekey="" aria-live="polite">
+              <span>Spam protection loads when this instance is configured.</span>
+            </div>
+            <input type="hidden" id="turnstile-token" name="turnstile_token" value="">
+            <div class="terms-field">
+              <input id="accept-terms" name="accept_terms" type="checkbox" required>
+              <label for="accept-terms">I agree to the <a href="/terms">terms of use</a> and have read the <a href="/privacy">privacy note</a>.</label>
+            </div>
+            <button class="button button-primary button-submit" type="submit">Email me an API key</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <p class="small">The key is a one-time API key sent by email. One active key per email: if this address already has one, we won’t revoke it or issue a second one.</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="section section-slim" id="privacy" aria-labelledby="privacy-title">
+        <div class="container">
+          <h2 id="privacy-title" class="h-small">Zero Data Retention by design</h2>
+          <dl class="retention">
+            <div><dt>Assets you send</dt><dd>We never store the assets you send.</dd></div>
+            <div><dt>Request metadata</dt><dd>Endpoint, time and status for 90 days.</dd></div>
+            <div><dt>Account details</dt><dd>Kept for the life of the account.</dd></div>
+          </dl>
+          <p class="small"><a href="/privacy">Privacy note</a> · <a href="/terms">Terms of use</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand"><span class="wordmark-mark" aria-hidden="true">O</span><span>OSAK</span><span class="footer-separator">/</span><span>Open Security Advisory Kosh · Built by Scogo.AI</span></div>
+        <div class="footer-links"><a href="/api/v1/health">Service health</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><span>Apache-2.0 · source attribution included</span></div>
+      </div>
+    </footer>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

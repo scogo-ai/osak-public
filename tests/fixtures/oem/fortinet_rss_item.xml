@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:csaf="https://fortiguard.fortinet.com/rss/ns/csaf" xmlns:cvrf="https://fortiguard.fortinet.com/rss/ns/cvrf">
+  <channel>
+    <title>Fortinet PSIRT</title>
+    <item>
+      <title>Linux kernel RCE CVE-2026-98432</title>
+      <link>https://fortiguard.fortinet.com/psirt/FG-IR-26-188</link>
+      <guid isPermaLink="true">https://fortiguard.fortinet.com/psirt/FG-IR-26-188</guid>
+      <pubDate>Mon, 02 Nov 2026 00:00:00 -0700</pubDate>
+      <description><![CDATA[<p><strong>CVSSv3 Score:</strong> 9.8</p><p>CVE-2026-98432 (critical)</p>]]></description>
+      <csaf:link>https://filestore.fortinet.com/fortiguard/psirt/csaf_linux-kernel-rce-cve-2026-98432_fg-ir-26-188.json</csaf:link>
+      <cvrf:link>https://fortiguard.fortinet.com/psirt/cvrf/FG-IR-26-188</cvrf:link>
+    </item>
+  </channel>
+</rss>

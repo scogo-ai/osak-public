@@ -1,0 +1,14 @@
+{
+  "fixture_kind": "official_public_documentation_shape_only",
+  "source_url": "https://developer.cisco.com/docs/psirt/",
+  "evidence_note": "No authenticated success response was available when this fixture was recorded; firstFixed is intentionally absent.",
+  "advisories": [{
+    "advisoryId": "cisco-sa-iosxe-tls-dos-tvgldezl",
+    "sir": "High",
+    "firstPublished": "2026-03-25T16:00:00Z",
+    "lastUpdated": "2026-03-25T16:00:00Z",
+    "cves": ["CVE-2026-20004"],
+    "csafUrl": "https://www.cisco.com/.well-known/csaf/2026/cisco-sa-iosxe-tls-dos-tvgldezl.json",
+    "publicationUrl": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-iosxe-tls-dos-tvgldezl"
+  }]
+}

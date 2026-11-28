@@ -1,0 +1,18 @@
+{
+  "source_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2025/25xxx/CVE-2025-25250.json",
+  "retrieved_at": "2026-11-27T08:00:00Z",
+  "sha256": "ae851c8c1bf0f69b145ff2debca382287e63020496b884ddb13ba4a42036bed4",
+  "facts": {
+    "cve_id": "CVE-2025-25250",
+    "assigner_short_name": "fortinet",
+    "title": "CVE-2025-25250",
+    "reference": "https://fortiguard.fortinet.com/psirt/FG-IR-24-257",
+    "cvss_v3_1": 3.9,
+    "affected": [
+      {"product": "FortiOS", "version": "7.6.0", "status": "affected"},
+      {"product": "FortiOS", "version": "7.4.0", "less_than_or_equal": "7.4.7", "status": "affected"},
+      {"product": "FortiSASE", "version": "25.1.c", "status": "affected"}
+    ],
+    "fixed_versions": ["7.6.1", "7.4.8", "25.2.a"]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source_url": "https://www.arista.com/assets/data/SecurityAdvisories/CSAF/arista_networks_security_advisory_162_CSAF.json",
+  "raw_sha256": "07e39b26745b2da1abbdebabf67a26873f9afa54e2bbc9970f2d7701b4c96d29",
+  "tool": "gocsaf csaf_validator",
+  "tested_image": "osak-local/gocsaf:integration",
+  "validation_mode": "network-none",
+  "original_exit_code": 2,
+  "recorded_facts": [
+    "The raw provider document is retained by hash and is not rewritten.",
+    "Arista may publish vulnerabilities[].id, which gocsaf v3.x rejects as an additional property.",
+    "The connector may remove only vulnerabilities[].id in a temporary copy and must validate that copy again.",
+    "Any other schema or filename failure remains quarantined and is surfaced by healthcheck."
+  ],
+  "redistribution": "review"
+}

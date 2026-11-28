@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head>
+  <title>Security Advisory 0087 - Arista</title>
+  <meta property="article:published_time" content="2024-09-24 17:37:01">
+</head><body>
+  <p>The CVE-ID tracking this issue: CVE-2023-24510<br>CVSSv3.1 Base Score: 7.5</p>
+  <h3>Affected Software</h3>
+  <h5>EOS Versions</h5>
+  <p>This issue was introduced in EOS version 4.20.5.</p>
+  <h3>Affected Platforms</h3>
+  <p>This is a platform-independent vulnerability and affects all systems running EOS with the versions identified above.</p>
+  <h2>Required Configuration for Exploitation</h2>
+  <p>In order to be vulnerable, the following condition must be met:</p>
+  <ul>
+    <li>At least two “ip helper-address” commands for the DHCP server are configured on the same interface.</li>
+    <li>Scenario One: one command uses “source-interface” and the second command does not use a source-interface and does not use a VRF.</li>
+    <li>Scenario Two: one command is run inside of a VRF and the second command does not use a source-interface and does not use a VRF.</li>
+  </ul>
+</body></html>

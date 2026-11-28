@@ -1,0 +1,51 @@
+{
+  "document": {
+    "category": "security_advisory",
+    "csaf_version": "2.0",
+    "publisher": {"category": "vendor", "name": "Arista PSIRT", "namespace": "https://www.arista.com"},
+    "title": "Security Advisory 162",
+    "tracking": {
+      "current_release_date": "2026-09-17T11:48:15Z",
+      "id": "Arista Networks Security Advisory 162",
+      "initial_release_date": "2026-09-17T11:48:15Z",
+      "status": "draft",
+      "version": "1"
+    }
+  },
+  "product_tree": {
+    "branches": [{
+      "category": "vendor",
+      "name": "Arista Networks, Inc.",
+      "branches": [{
+        "category": "product_family",
+        "name": "Software Products",
+        "branches": [{
+          "category": "product_name",
+          "name": "EOS",
+          "branches": [{
+            "category": "product_version",
+            "name": "EOS version 4.30.2",
+            "product": {"name": "EOS version 4.30.2", "product_id": "CSAFPID-6"}
+          }, {
+            "category": "product_version",
+            "name": "EOS version 4.34.8",
+            "product": {"name": "EOS version 4.34.8", "product_id": "CSAFPID-0"}
+          }, {
+            "category": "product_version",
+            "name": "EOS version 4.35.6",
+            "product": {"name": "EOS version 4.35.6", "product_id": "CSAFPID-1"}
+          }]
+        }]
+      }]
+    }]
+  },
+  "vulnerabilities": [{
+    "cve": "CVE-2026-73447",
+    "product_status": {"first_affected": ["CSAFPID-6"], "fixed": ["CSAFPID-0", "CSAFPID-1"]},
+    "remediations": [
+      {"category": "vendor_fix", "details": "Fixed in EOS version 4.34.8", "product_ids": ["CSAFPID-0"]},
+      {"category": "vendor_fix", "details": "Fixed in EOS version 4.35.6", "product_ids": ["CSAFPID-1"]}
+    ],
+    "scores": [{"cvss_v3": {"baseScore": 9.1, "baseSeverity": "CRITICAL", "version": "3.1"}}]
+  }]
+}

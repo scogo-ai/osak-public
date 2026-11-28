@@ -1,0 +1,13 @@
+{
+  "source_url": "https://www.cisco.com/.well-known/csaf/2026/cisco-sa-iosxe-tls-dos-tvgldezl.json",
+  "retrieved_at": "2026-11-27T08:00:00Z",
+  "sha256": "cdaed44368d30b4927a7231d32df0ebf2ce73feba79c5548d0cd04b026bf01f4",
+  "facts": {
+    "advisory_id": "cisco-sa-iosxe-tls-dos-tvgldezl",
+    "title": "Cisco IOS XE Software TLS Memory Exhaustion Denial of Service Vulnerability",
+    "cve_id": "CVE-2026-20004",
+    "cvss_v3_1": 7.4,
+    "affected_product": "Cisco IOS XE Software",
+    "affected_version": "17.9.4"
+  }
+}

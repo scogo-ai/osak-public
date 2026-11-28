@@ -1,0 +1,13 @@
+{
+  "source_url": "https://www.arista.com/assets/data/SecurityAdvisories/CSAF/arista_networks_security_advisory_162_CSAF.json",
+  "retrieved_at": "2026-11-27T08:00:00Z",
+  "sha256": "07e39b26745b2da1abbdebabf67a26873f9afa54e2bbc9970f2d7701b4c96d29",
+  "facts": {
+    "advisory_id": "Arista Networks Security Advisory 162",
+    "cve_id": "CVE-2026-73447",
+    "cvss_v3_1": 9.1,
+    "first_affected": ["EOS version 4.30.2"],
+    "fixed": ["EOS version 4.34.8", "EOS version 4.35.6", "EOS version 4.30.2"],
+    "fixed_versions": ["4.33.9", "4.34.7.1", "4.34.8", "4.35.6", "4.36.1"]
+  }
+}

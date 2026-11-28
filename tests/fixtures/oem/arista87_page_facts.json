@@ -1,0 +1,15 @@
+{
+  "source_url": "https://www.arista.com/en/support/advisories-notices/security-advisory/17445-security-advisory-0087",
+  "publisher_html_sha256": "6a61543bbcb00fca49bceb2a07b14c1811b021d6874256f7143593d98aa53d07",
+  "facts": {
+    "advisory_id": "Arista SA 0087",
+    "cve": "CVE-2023-24510",
+    "introduced_version": "4.20.5",
+    "scope": "platform-independent EOS",
+    "conditions": [
+      "at least two ip helper-address commands for the DHCP server on the same interface",
+      "scenario one or scenario two with the second helper using neither source-interface nor VRF"
+    ]
+  },
+  "note": "Facts-only projection; CSAF expected labels remain independent."
+}

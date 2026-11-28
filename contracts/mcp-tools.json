@@ -1,0 +1,744 @@
+{
+  "check_assets": {
+    "$defs": {
+      "MCPAsset": {
+        "additionalProperties": false,
+        "description": "Asset with agent-facing field documentation; identical wire shape to ``Asset``.",
+        "properties": {
+          "asset_ref": {
+            "description": "Your own label for this device; echoed back in results. Do not put secrets here.",
+            "examples": [
+              "edge-fw-01",
+              "row-17"
+            ],
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Asset Ref",
+            "type": "string"
+          },
+          "features": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 128,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional enabled features/configuration, using the feature names that appear in findings' conditions (e.g. ssl_vpn, rest_api). A feature you do not list makes a condition on it `unknown`, not unsatisfied; omit the field to leave all conditions unknown.",
+            "examples": [
+              [
+                "ssl_vpn",
+                "rest_api"
+              ]
+            ],
+            "title": "Features"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional hardware model, e.g. FortiGate-70F or C9300-48P. Used to pick the product and check hardware support. An unknown model produces a warning, not a failure.",
+            "examples": [
+              "FortiGate-70F",
+              "C9300-48P"
+            ],
+            "title": "Model"
+          },
+          "os": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional operating system name or alias: \"FortiOS\", \"IOS XE\", \"NX-OS\", \"ASA\", \"EOS\".",
+            "examples": [
+              "FortiOS",
+              "IOS XE",
+              "NX-OS",
+              "EOS"
+            ],
+            "title": "Os"
+          },
+          "product": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional OSAK product id or family (see list_supported_products). Usually omit it and give os instead.",
+            "examples": [
+              "fortigate",
+              "cisco-ios-xe"
+            ],
+            "title": "Product"
+          },
+          "serial": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional serial number. Not used for matching.",
+            "examples": [
+              "FGT70FTK12345678"
+            ],
+            "title": "Serial"
+          },
+          "vendor": {
+            "description": "Vendor name or alias, case-insensitive: \"cisco\", \"fortinet\", \"arista\".",
+            "examples": [
+              "fortinet",
+              "cisco",
+              "arista"
+            ],
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Vendor",
+            "type": "string"
+          },
+          "version": {
+            "description": "Software or firmware version actually running, as the device reports it.",
+            "examples": [
+              "7.2.4",
+              "17.9.4a",
+              "9.16(4)",
+              "4.28.3M"
+            ],
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset_ref",
+          "vendor",
+          "version"
+        ],
+        "title": "MCPAsset",
+        "type": "object"
+      },
+      "MCPFilters": {
+        "additionalProperties": false,
+        "description": "Match filters with agent-facing examples; identical wire shape to ``MatchFilters``.",
+        "properties": {
+          "include_data_gaps": {
+            "default": false,
+            "description": "Default false hides unknown findings caused only by a vendor data gap (unparseable range or no applicability evidence), except KEV-linked ones. Set true to see them.",
+            "examples": [
+              true
+            ],
+            "title": "Include Data Gaps",
+            "type": "boolean"
+          },
+          "kev_only": {
+            "default": false,
+            "description": "Keep only findings linked to a CISA KEV (known exploited) entry.",
+            "examples": [
+              true
+            ],
+            "title": "Kev Only",
+            "type": "boolean"
+          },
+          "min_severity": {
+            "anyOf": [
+              {
+                "enum": [
+                  "critical",
+                  "high",
+                  "medium",
+                  "low",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Drop findings whose severity is below this level.",
+            "examples": [
+              "high"
+            ],
+            "title": "Min Severity"
+          },
+          "provenance": {
+            "default": "compact",
+            "description": "compact keeps one source entry per unique (source, url); full keeps every entry.",
+            "enum": [
+              "compact",
+              "full"
+            ],
+            "examples": [
+              "full"
+            ],
+            "title": "Provenance",
+            "type": "string"
+          },
+          "verdicts": {
+            "description": "Verdicts to return; default affected and unknown only. Add not_affected to see cleared advisories. Omitted verdicts are counted in summary.hidden.",
+            "examples": [
+              [
+                "affected",
+                "unknown",
+                "not_affected"
+              ]
+            ],
+            "items": {
+              "enum": [
+                "affected",
+                "not_affected",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            "title": "Verdicts",
+            "type": "array"
+          }
+        },
+        "title": "MCPFilters",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "assets": {
+        "description": "Devices to check, at least 1. The maximum per call is set by the account (default 500); for larger inventories call this tool once per chunk.",
+        "examples": [
+          [
+            {
+              "asset_ref": "edge-fw-01",
+              "os": "FortiOS",
+              "vendor": "fortinet",
+              "version": "7.2.4"
+            }
+          ]
+        ],
+        "items": {
+          "$ref": "#/$defs/MCPAsset"
+        },
+        "minItems": 1,
+        "title": "Assets",
+        "type": "array"
+      },
+      "filters": {
+        "$ref": "#/$defs/MCPFilters",
+        "default": {
+          "include_data_gaps": false,
+          "kev_only": false,
+          "min_severity": null,
+          "provenance": "compact",
+          "verdicts": [
+            "affected",
+            "unknown"
+          ]
+        },
+        "description": "Optional output filters. Defaults return only affected and unknown findings.",
+        "examples": [
+          {
+            "kev_only": false,
+            "min_severity": "high"
+          }
+        ]
+      }
+    },
+    "required": [
+      "assets"
+    ],
+    "title": "check_assetsArguments",
+    "type": "object"
+  },
+  "explain_verdict": {
+    "$defs": {
+      "MCPAsset": {
+        "additionalProperties": false,
+        "description": "Asset with agent-facing field documentation; identical wire shape to ``Asset``.",
+        "properties": {
+          "asset_ref": {
+            "description": "Your own label for this device; echoed back in results. Do not put secrets here.",
+            "examples": [
+              "edge-fw-01",
+              "row-17"
+            ],
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Asset Ref",
+            "type": "string"
+          },
+          "features": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 128,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional enabled features/configuration, using the feature names that appear in findings' conditions (e.g. ssl_vpn, rest_api). A feature you do not list makes a condition on it `unknown`, not unsatisfied; omit the field to leave all conditions unknown.",
+            "examples": [
+              [
+                "ssl_vpn",
+                "rest_api"
+              ]
+            ],
+            "title": "Features"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional hardware model, e.g. FortiGate-70F or C9300-48P. Used to pick the product and check hardware support. An unknown model produces a warning, not a failure.",
+            "examples": [
+              "FortiGate-70F",
+              "C9300-48P"
+            ],
+            "title": "Model"
+          },
+          "os": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional operating system name or alias: \"FortiOS\", \"IOS XE\", \"NX-OS\", \"ASA\", \"EOS\".",
+            "examples": [
+              "FortiOS",
+              "IOS XE",
+              "NX-OS",
+              "EOS"
+            ],
+            "title": "Os"
+          },
+          "product": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional OSAK product id or family (see list_supported_products). Usually omit it and give os instead.",
+            "examples": [
+              "fortigate",
+              "cisco-ios-xe"
+            ],
+            "title": "Product"
+          },
+          "serial": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional serial number. Not used for matching.",
+            "examples": [
+              "FGT70FTK12345678"
+            ],
+            "title": "Serial"
+          },
+          "vendor": {
+            "description": "Vendor name or alias, case-insensitive: \"cisco\", \"fortinet\", \"arista\".",
+            "examples": [
+              "fortinet",
+              "cisco",
+              "arista"
+            ],
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Vendor",
+            "type": "string"
+          },
+          "version": {
+            "description": "Software or firmware version actually running, as the device reports it.",
+            "examples": [
+              "7.2.4",
+              "17.9.4a",
+              "9.16(4)",
+              "4.28.3M"
+            ],
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset_ref",
+          "vendor",
+          "version"
+        ],
+        "title": "MCPAsset",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "advisory_id": {
+        "description": "Vendor advisory ID or CVE ID, e.g. FG-IR-23-139, cisco-sa-iosxe-webui-privesc-j22SaA4z or CVE-2023-33301.",
+        "examples": [
+          "FG-IR-23-139",
+          "CVE-2023-33301"
+        ],
+        "title": "Advisory Id",
+        "type": "string"
+      },
+      "asset": {
+        "$ref": "#/$defs/MCPAsset",
+        "description": "The device to evaluate, same shape as one check_assets entry.",
+        "examples": [
+          {
+            "asset_ref": "edge-fw-01",
+            "os": "FortiOS",
+            "vendor": "fortinet",
+            "version": "7.2.4"
+          }
+        ]
+      }
+    },
+    "required": [
+      "asset",
+      "advisory_id"
+    ],
+    "title": "explain_verdictArguments",
+    "type": "object"
+  },
+  "get_advisory": {
+    "properties": {
+      "id": {
+        "description": "Vendor advisory ID or CVE ID, e.g. FG-IR-23-139, cisco-sa-iosxe-webui-privesc-j22SaA4z or CVE-2023-33301.",
+        "examples": [
+          "FG-IR-23-139",
+          "CVE-2023-33301"
+        ],
+        "title": "Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "title": "get_advisoryArguments",
+    "type": "object"
+  },
+  "get_eol": {
+    "properties": {
+      "model": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional hardware model.",
+        "examples": [
+          "FortiGate-70F",
+          "C9300-48P"
+        ],
+        "title": "Model"
+      },
+      "os": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional OS name, e.g. \"FortiOS\", \"IOS XE\".",
+        "examples": [
+          "FortiOS"
+        ],
+        "title": "Os"
+      },
+      "page": {
+        "default": 1,
+        "description": "1-based page number; each page holds up to 100 items. Continue while has_more is true.",
+        "examples": [
+          1,
+          2
+        ],
+        "minimum": 1,
+        "title": "Page",
+        "type": "integer"
+      },
+      "vendor": {
+        "description": "Vendor name or alias, e.g. \"fortinet\", \"cisco\", \"arista\".",
+        "examples": [
+          "fortinet"
+        ],
+        "title": "Vendor",
+        "type": "string"
+      },
+      "version": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional OS version, e.g. 7.0.12.",
+        "examples": [
+          "7.0.12"
+        ],
+        "title": "Version"
+      }
+    },
+    "required": [
+      "vendor"
+    ],
+    "title": "get_eolArguments",
+    "type": "object"
+  },
+  "get_fix_options": {
+    "properties": {
+      "advisory_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional advisory or CVE ID to narrow the result to one advisory.",
+        "examples": [
+          "CVE-2023-33301"
+        ],
+        "title": "Advisory Id"
+      },
+      "product": {
+        "description": "Product or OS name or id, e.g. \"FortiOS\", \"IOS XE\" or an id from list_supported_products.",
+        "examples": [
+          "FortiOS",
+          "IOS XE"
+        ],
+        "title": "Product",
+        "type": "string"
+      },
+      "vendor": {
+        "description": "Vendor name or alias, e.g. \"fortinet\", \"cisco\", \"arista\".",
+        "examples": [
+          "fortinet"
+        ],
+        "title": "Vendor",
+        "type": "string"
+      },
+      "version": {
+        "description": "Version currently running.",
+        "examples": [
+          "7.2.4",
+          "17.9.4a"
+        ],
+        "title": "Version",
+        "type": "string"
+      }
+    },
+    "required": [
+      "vendor",
+      "product",
+      "version"
+    ],
+    "title": "get_fix_optionsArguments",
+    "type": "object"
+  },
+  "list_new_advisories": {
+    "properties": {
+      "min_severity": {
+        "anyOf": [
+          {
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional minimum advisory severity.",
+        "examples": [
+          "high"
+        ],
+        "title": "Min Severity"
+      },
+      "page": {
+        "default": 1,
+        "description": "1-based page number; each page holds up to 100 items. Continue while has_more is true.",
+        "examples": [
+          1,
+          2
+        ],
+        "minimum": 1,
+        "title": "Page",
+        "type": "integer"
+      },
+      "since": {
+        "description": "Only advisories published or updated at or after this ISO-8601 date or timestamp, e.g. 2026-11-01 or 2026-11-01T00:00:00Z. A timestamp without a timezone is read as UTC.",
+        "examples": [
+          "2026-11-01",
+          "2026-11-01T00:00:00Z"
+        ],
+        "title": "Since",
+        "type": "string"
+      },
+      "vendors": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional vendor names or aliases to include, e.g. [\"cisco\", \"fortinet\", \"arista\"]. Omit for all vendors.",
+        "examples": [
+          [
+            "fortinet"
+          ],
+          [
+            "cisco",
+            "arista"
+          ]
+        ],
+        "title": "Vendors"
+      }
+    },
+    "required": [
+      "since"
+    ],
+    "title": "list_new_advisoriesArguments",
+    "type": "object"
+  },
+  "list_supported_products": {
+    "properties": {
+      "vendor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional vendor name or alias to restrict the list, e.g. \"cisco\".",
+        "examples": [
+          "cisco"
+        ],
+        "title": "Vendor"
+      }
+    },
+    "title": "list_supported_productsArguments",
+    "type": "object"
+  },
+  "resolve_inventory": {
+    "properties": {
+      "raw_strings": {
+        "description": "1 to 500 free-text device or software strings, each up to 2048 characters.",
+        "examples": [
+          [
+            "FortiGate-70F FortiOS v7.2.4",
+            "Cisco IOS XE Software, Version 17.9.4a",
+            "Arista EOS 4.28.3M"
+          ]
+        ],
+        "items": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 500,
+        "minItems": 1,
+        "title": "Raw Strings",
+        "type": "array"
+      }
+    },
+    "required": [
+      "raw_strings"
+    ],
+    "title": "resolve_inventoryArguments",
+    "type": "object"
+  }
+}

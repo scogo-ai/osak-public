@@ -1,0 +1,13 @@
+{
+  "source_url": "https://www.cisco.com/.well-known/csaf/provider-metadata.json",
+  "retrieved_at": "2026-11-27T08:00:00Z",
+  "sha256": "08ac1591d09cbdf7973dadcef6d10ea59e508794c186222772ff630aaaf768aa",
+  "facts": {
+    "metadata_version": "2.0",
+    "role": "csaf_trusted_provider",
+    "directory_url": "https://www.cisco.com/.well-known/csaf/",
+    "publisher": "Cisco PSIRT",
+    "namespace": "https://cisco.com",
+    "public_key_fingerprint": "081e38f3eb110265a214514124b3ec61e4205802"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "source_url": "https://www.cisco.com/c/en/us/td/docs/security/asa/compatibility/asamatrx.html",
+  "publisher_html_sha256": "9e0c77eade8b9aacfbb72e8ab133de9563cd234ed9d72edb37510f53c18406da",
+  "table": "ASA and ASDM Compatibility: 9.23 and 9.22",
+  "unsupported_platform_marker": "\u2014",
+  "note": "All rows, platform headers, and support markers of the named table are retained.",
+  "projection_sha256": "c8b3a62cfcfb1f153d7e39f531a86cc421a253efbc3c9013e15a7db9b4a7e6aa",
+  "captured_at": "2026-11-27T11:15:21.148320+00:00"
+}

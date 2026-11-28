@@ -1,0 +1,33 @@
+{
+  "document": {
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "publisher": {"category": "vendor", "name": "Cisco PSIRT", "namespace": "https://cisco.com"},
+    "title": "Cisco IOS XE Software TLS Memory Exhaustion Denial of Service Vulnerability",
+    "tracking": {
+      "initial_release_date": "2026-03-25T16:00:00Z",
+      "current_release_date": "2026-03-25T16:00:00Z",
+      "id": "cisco-sa-iosxe-tls-dos-tvgldezl",
+      "status": "final",
+      "version": "1.0.0"
+    }
+  },
+  "product_tree": {
+    "branches": [{
+      "category": "vendor", "name": "Cisco",
+      "branches": [{
+        "category": "product_family", "name": "Cisco IOS XE Software",
+        "branches": [{
+          "category": "product_version", "name": "17.9.4",
+          "product": {"name": "17.9.4", "product_id": "CSAFPID-295412"}
+        }]
+      }]
+    }]
+  },
+  "vulnerabilities": [{
+    "cve": "CVE-2026-20004",
+    "product_status": {"known_affected": ["CSAFPID-295412"]},
+    "remediations": [{"category": "vendor_fix", "product_ids": ["CSAFPID-295412"]}],
+    "scores": [{"cvss_v3": {"baseScore": 7.4, "baseSeverity": "HIGH", "version": "3.1"}}]
+  }]
+}
