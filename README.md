@@ -1,6 +1,5 @@
-<div align="center">
 ![Animation GIF](animation.gif)
-
+<div align="center">
 <pre>
 ╔═╗╔═╗╔═╗╦╔═   Open Security Advisory Kosh
 ║ ║╚═╗╠═╣╠╩╗   Is this advisory relevant to <i>my</i> devices?
