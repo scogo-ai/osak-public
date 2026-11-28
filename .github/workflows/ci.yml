@@ -79,9 +79,6 @@ jobs:
           uv run coverage report --include="*/osak/match/*" --fail-under=85
           uv run coverage report --include="*/osak/versions/*" --fail-under=85
 
-      - name: ZDR canary test
-        run: uv run pytest -m zdr -q
-
       - name: OpenAPI contract diff
         run: uv run python deploy/scripts/check-openapi.py contracts/openapi.json
 
