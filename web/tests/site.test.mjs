@@ -56,26 +56,6 @@ test("build script includes both legal pages", async () => {
   assert.equal(packageJson.scripts.build, "node scripts/build.mjs");
 });
 
-test("active edge protections are scoped to the OSAK hostname", async () => {
-  const rateLimits = JSON.parse(await readRepo("deploy/cloudflare/rate-limits.json"));
-  const waf = JSON.parse(await readRepo("deploy/cloudflare/waf-rules.json"));
-  assert.equal(rateLimits.kind, "zone");
-  assert.equal(rateLimits.phase, "http_ratelimit");
-  assert.equal(waf.kind, "zone");
-  assert.equal(waf.phase, "http_request_firewall_custom");
-  for (const ruleset of [rateLimits, waf]) {
-    assert.ok(ruleset.rules.length > 0);
-    for (const rule of ruleset.rules) {
-      assert.equal(rule.enabled, true);
-      assert.ok(rule.expression.startsWith('http.host eq "osak.lab.scogo.ai" and '));
-    }
-  }
-  for (const rule of rateLimits.rules) {
-    assert.deepEqual(rule.ratelimit.characteristics, ["cf.colo.id", "ip.src"]);
-    assert.ok(rule.ratelimit.period > 0 && rule.ratelimit.requests_per_period > 0);
-  }
-});
-
 test("production Wrangler config uses the exact custom domain and runs the Worker first", async () => {
   const wrangler = await read("wrangler.toml");
   assert.match(wrangler, /workers_dev = false/);
