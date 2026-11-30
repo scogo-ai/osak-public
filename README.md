@@ -1,5 +1,5 @@
  <div align="center">
-  <img src="./assets/osak-logo.png" alt="OSAK — Open Security Advisory Kosh" width="320" />
+  <img src="./assets/osak-logo-black.png" alt="OSAK — Open Security Advisory Kosh" width="320" />
 </div>
 
 <div align="center">
