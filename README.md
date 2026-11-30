@@ -2,7 +2,6 @@
   <img src="./assets/osak-logo-black.png" alt="OSAK — Open Security Advisory Kosh" width="320" />
 </div>
 
-<div align="center">
 # OSAK : Open Security Advisory Kosh
 Free hosted MCP server and REST API that tell you which infrastructure component is vulnerable and have security advisories published that affect your devices. OSAK provides you verdict, exploit status (CISA KEV), fixed version and a vendor source for every fact. 
 No install, no inventory stored.
