@@ -13,6 +13,6 @@
     "check": "node --check static/app.js && node --check src/index.js"
   },
   "dependencies": {
-    "jose": "6.2.18"
+    "jose": "6.2.19"
   }
 }
